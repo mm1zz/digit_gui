@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.log
+
+# Virtual env
+venv/
+.venv/
+
+# VS Code
+.vscode/
+
+# Data / models 
+data/
+models/
+emnist_preview/
+
+# OS
+.DS_Store
+Thumbs.db
