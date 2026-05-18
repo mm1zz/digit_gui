@@ -33,13 +33,13 @@ def load_emnist_balanced_numpy(limit_train=20000, limit_test=5000):
     for i in range(n_train):
         img_t, label = train_ds[i]
         img28 = (img_t.squeeze(0).numpy() * 255).astype(np.uint8)
-        X_train[i] = normalize_dataset_img28(img28, dataset="emnist", emnist_fix="transpose")
+        X_train[i] = normalize_dataset_img28(img28, dataset="emnist")
         y_train[i] = int(label)
 
     for i in range(n_test):
         img_t, label = test_ds[i]
         img28 = (img_t.squeeze(0).numpy() * 255).astype(np.uint8)
-        X_test[i] = normalize_dataset_img28(img28, dataset="emnist", emnist_fix="transpose")
+        X_test[i] = normalize_dataset_img28(img28, dataset="emnist")
         y_test[i] = int(label)
 
     classes = list(train_ds.classes)  # 47个字符

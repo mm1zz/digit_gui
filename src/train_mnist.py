@@ -23,13 +23,13 @@ def load_mnist_numpy(limit_train=10000, limit_test=2000):
 
     n_train = min(limit_train, len(train_ds))
     n_test = min(limit_test, len(test_ds))
-
+    # 存储图像和标签
     X_train = np.zeros((n_train, 28, 28), dtype=np.uint8)
     y_train = np.zeros((n_train,), dtype=np.int64)
 
     X_test = np.zeros((n_test, 28, 28), dtype=np.uint8)
     y_test = np.zeros((n_test,), dtype=np.int64)
-
+    # 加载数据并预处理
     for i in range(n_train):
         img_t, label = train_ds[i]
         img28 = (img_t.squeeze(0).numpy() * 255).astype(np.uint8)
@@ -44,7 +44,7 @@ def load_mnist_numpy(limit_train=10000, limit_test=2000):
 
     return X_train, y_train, X_test, y_test
 
-
+# 从 28x28 图像矩阵提取 HOG 特征，返回特征矩阵
 def extract_hog_matrix(X_imgs: np.ndarray) -> np.ndarray:
     feats = [hog_features(im) for im in X_imgs]
     return np.vstack(feats)
@@ -69,7 +69,7 @@ def main():
         StandardScaler(with_mean=False),
         LinearSVC(C=1.0, max_iter=5000),
     )
-    clf.fit(Xtr, y_train)
+    clf.fit(Xtr, y_train)#在训练特征上训练 pipeline
 
     print("[MNIST] Evaluating ...")
     pred = clf.predict(Xte)

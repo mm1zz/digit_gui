@@ -25,7 +25,7 @@ class HandwritingGUI:
         self.fg = "black"
 
         # 画笔大小（滑条会控制它）
-        self.brush_var = tk.IntVar(value=28)
+        self.brush_var = tk.IntVar(value=35)
 
         # 预览显示倍数（28x28 放大显示）
         self.preview_scale = 8  # 28*8=224px 预览图大小
